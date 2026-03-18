@@ -132,6 +132,28 @@ npx cdk deploy
 ### Subsequent deploys
 Push to `main` — GitHub Actions handles it automatically.
 
+### AWS Services
+
+| Service | Purpose |
+|---------|---------|
+| **ECS Fargate** | Runs the API container and worker |
+| **ECR** | Stores Docker images |
+| **ALB** | Load balancer in front of ECS |
+| **RDS (PostgreSQL)** | Main database + pgvector for embeddings |
+| **ElastiCache (Redis)** | Sessions, magic link tokens, rate limiting |
+| **S3** | PDF document storage |
+| **SQS** | Document processing queue |
+| **SES** | Magic link emails |
+| **VPC + Subnets + NAT** | Network isolation |
+| **Secrets Manager** | JWT secret, DB credentials |
+| **IAM** | Task roles, OIDC for GitHub Actions |
+| **CloudWatch** | Logs, metrics, alarms, dashboard |
+| **SNS** | Alert notifications via email |
+| **Route 53** | DNS — `api.yourdomain.com` alias to ALB |
+| **ACM** | TLS certificates — free, auto-renews via DNS validation |
+
+> **ACM note:** certificates attach to the ALB, not the container. The ALB terminates TLS and forwards plain HTTP to ECS inside the VPC. DNS validation via Route 53 is fully automated in CDK — no manual steps after first deploy.
+
 ---
 
 ## Key Design Decisions
