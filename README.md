@@ -1,4 +1,4 @@
-# MyApp — Node.js + AWS + RAG Monorepo
+# MyApp — Node.js + AWS + RAG Monorepo 
 
 Full-stack application with:
 - **Backend** — Node.js / Express / TypeScript
